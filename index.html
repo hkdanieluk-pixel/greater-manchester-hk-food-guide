@@ -150,7 +150,7 @@ body.modal-open{overflow:hidden}
   <div class="hero-content"><div class="wrap">
     <div class="eyebrow">Hong Kong Food Guide · Greater Manchester</div>
     <h1 id="hero-title">喺曼城，都食到香港味。</h1>
-    <p id="hero-sub">63 間港人餐廳、茶餐廳、點心、燒味、車仔麵與亞洲美食集中一地。營業時間優先按 Google Maps 摘要顯示（2026-12-31 查閱，60 間有部分或全部常規時段）；營業狀態、價格及座標未獨立核實，出發前請向店方確認。</p>
+    <p id="hero-sub">63 間港人餐廳、茶餐廳、點心、燒味、車仔麵與亞洲美食集中一地。營業時間優先按 Google Maps 摘要顯示（2026-12-31 查閱，60 間有部分或全部常規時段）；營業狀態及座標未獨立核實，出發前請向店方確認。</p>
     <div class="hero-stats">
       <div class="stat"><b>63</b><span>間餐廳</span></div>
       <div class="stat"><b>10</b><span>個地區</span></div>
@@ -173,7 +173,7 @@ body.modal-open{overflow:hidden}
     <div class="data-strip" aria-label="資料概覽">
       <div class="data-pill"><b>63 / 63</b><span>餐廳資料已收錄</span></div>
       <div class="data-pill"><b>57 / 63</b><span>有部分或全部常規時段</span></div>
-      <div class="data-pill"><b>未獨立核實</b><span>營業狀態、價格及座標請出發前確認</span></div>
+      <div class="data-pill"><b>未獨立核實</b><span>營業狀態及座標請出發前確認</span></div>
     </div>
     <div class="catgrid" id="cat-grid"></div>
     <h3 style="margin:22px 0 10px;color:var(--forest)">按地區探索</h3>
@@ -182,7 +182,7 @@ body.modal-open{overflow:hidden}
 
   <section class="section" id="explore">
     <h2>搜尋、篩選與地圖</h2>
-    <p class="lead" id="filter-lead">輸入名稱、菜式、地址或郵編搜尋。可按地區及類別篩選；營業中篩選暫停使用（Google Maps 常規時段不等同即時營業狀態，節日例外請按「最新資訊」查看）；價格篩選暫停，因價格待確認。</p>
+    <p class="lead" id="filter-lead">輸入名稱、菜式、地址或郵編搜尋。可按地區及類別篩選；營業中篩選暫停使用（Google Maps 常規時段不等同即時營業狀態，節日例外請按「最新資訊」查看）。</p>
     <div class="panel">
       <div class="filters">
         <div class="span2"><label for="search-input" id="search-label">搜尋餐廳 / 菜式 / 地址 / 郵編</label><input class="field" id="search-input" type="search" placeholder="例如：車仔麵、九龍、M1 4FF、dim sum…" autocomplete="off" aria-describedby="search-help"/><span id="search-help" class="countline">支援餐廳名稱、菜式、地區、地址及郵編；可同時輸入多個關鍵字。</span></div>
@@ -193,9 +193,6 @@ body.modal-open{overflow:hidden}
       <div class="checks">
         <label><input type="checkbox" id="chk-open-now" disabled/> <span id="open-filter-label">只顯示目前營業中（暫停：需即時核實）</span></label>
         <label><input type="checkbox" id="chk-fav"/> <span id="fav-filter-label">只顯示我的收藏</span></label>
-        <label><span id="price-filter-label">價格篩選（暫停：價格待確認）</span>
-          <select id="price-select" class="field" style="width:auto;padding:6px 10px" disabled><option value="all">全部（價格待確認）</option></select>
-        </label>
         <label>狀態
           <select id="status-select" class="field" style="width:auto;padding:6px 10px" aria-label="餐廳資料狀態"><option value="all">全部狀態</option><option value="tbc">待確認</option><option value="directory_paused">目錄顯示暫停（待確認）</option><option value="directory_closed">目錄顯示結業（待確認）</option></select>
         </label>
@@ -203,7 +200,7 @@ body.modal-open{overflow:hidden}
       </div>
       <div class="chips" id="quick-chips"></div>
       <p class="countline" id="result-count"></p>
-      <div class="notice" id="reliability-notice">資料說明：2026-12-31 查閱 Google Maps 摘要及官方來源，60 間有部分或全部常規時段（其中 57 間來自 Google Maps 摘要，3 間來自官方 Instagram／地點資料服務並已標明來源），其餘 3 間待確認；未列出的日期亦待確認。節日及臨時安排可能不同，請按詳情頁「最新資訊」查閱最新資料。營業狀態、價格及座標仍待獨立核實，故即時營業及價格篩選暫停。</div>
+      <div class="notice" id="reliability-notice">資料說明：2026-12-31 查閱 Google Maps 摘要及官方來源，60 間有部分或全部常規時段（其中 57 間來自 Google Maps 摘要，3 間來自官方 Instagram／地點資料服務並已標明來源），其餘 3 間待確認；未列出的日期亦待確認。節日及臨時安排可能不同，請按詳情頁「最新資訊」查閱最新資料。營業狀態及座標仍待獨立核實，故即時營業篩選暫停。</div>
     </div>
 
     <div class="layout" id="layout">
@@ -236,7 +233,7 @@ body.modal-open{overflow:hidden}
 <footer class="footer"><div class="wrap">
   <b style="color:#fff">大曼徹斯特港人餐廳地圖指南</b> · 資料檢索日期：2026-12-31<br/>
   合作／旅遊資訊：<a href="https://travelplansite.wordpress.com" target="_blank" rel="noopener noreferrer">Travelplansite</a><br/>
-  <span style="font-size:12px">地圖資料 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>（Leaflet）。地點資料服務檢索資料未獨立核實；Google Maps 常規時段見詳情，未列日期、價格與營業狀態待確認。所有圖片均為示意圖片，非實際餐廳照片。本頁為單一 HTML 檔案，收藏資料只儲存在你的瀏覽器。</span>
+  <span style="font-size:12px">地圖資料 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>（Leaflet）。地點資料服務檢索資料未獨立核實；Google Maps 常規時段見詳情，未列日期與營業狀態待確認。所有圖片均為示意圖片，非實際餐廳照片。本頁為單一 HTML 檔案，收藏資料只儲存在你的瀏覽器。</span>
 </div></footer>
 
 <div class="modal-overlay hidden" id="modal-overlay" role="dialog" aria-modal="true">
@@ -250,7 +247,6 @@ body.modal-open{overflow:hidden}
       <dt id="dt-phone">電話</dt><dd id="modal-phone"></dd>
       <dt id="dt-hours">營業時間</dt><dd id="modal-hours"></dd>
       <dt id="dt-menu">主要菜式</dt><dd id="modal-menu"></dd>
-      <dt id="dt-price">參考價格</dt><dd id="modal-price"></dd>
       <dt id="dt-status">狀態</dt><dd id="modal-status"></dd>
       <dt id="dt-source">資料來源</dt><dd id="modal-verification"></dd>
     </dl>
@@ -264,7 +260,7 @@ body.modal-open{overflow:hidden}
       <button class="btn" id="btn-share" type="button">分享餐廳連結</button>
     </div>
     <p id="gmaps-hours-note" style="font-size:12px;color:var(--muted);line-height:1.6;margin-top:10px">本頁不會自動同步 Google 資料；按鈕會開啟已匹配的 Google Maps 項目，未匹配時則搜尋店名及地址，請核對結果。</p>
-    <p id="modal-disclaimer" style="font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px">本目錄資料未獨立核實；未列出的營業日期、價格及店舖照片待確認，節日例外請查看 Google Maps 來源，請直接向店方確認。</p>
+    <p id="modal-disclaimer" style="font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px">本目錄資料未獨立核實；未列出的營業日期及店舖照片待確認，節日例外請查看 Google Maps 來源，請直接向店方確認。</p>
   </div>
 </div>
 <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
@@ -314,7 +310,7 @@ function filteredSpots(){
  const q=normalizeSearch($('search-input').value);
  const dist=$('district-select').value, cat=$('category-select').value, sort=$('sort-select').value;
  const openOnly=$('chk-open-now').checked, favChk=$('chk-fav').checked;
- const price=$('price-select').value, status=$('status-select').value;
+ const status=$('status-select').value;
  let list=SPOTS.filter(s=>{
    if(dist!=='all'&&s.district!==dist)return false;
    if(cat!=='all'&&s.category!==cat)return false;
@@ -407,7 +403,7 @@ function renderList(list){
    const d=document.createElement('article');d.className='card'+(s.id===activeId?' active':'');d.dataset.id=s.id;d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-label',`${s.name} — ${s.desc} — ${distName(s.district)}`);
    const dist=userLoc&&$('sort-select').value==='nearest'&&validCoord(s)?`<p>📍 ${haversine(userLoc.lat,userLoc.lng,Number(s.lat),Number(s.lng)).toFixed(1)} km · ${t('按未確認座標估算，僅供參考','approx. from unverified coordinates; reference only')}</p>`:'';
    d.innerHTML=`<button class="favbtn ${isFav(s.id)?'on':''}" type="button" aria-label="${isFav(s.id)?t('取消收藏','Remove from favourites'):t('加入收藏','Add to favourites')}" aria-pressed="${isFav(s.id)}">${isFav(s.id)?'♥':'♡'}</button>
-     <span class="badge ${CATMETA[s.category]?CATMETA[s.category].cls:'b-tbc'}">${escapeHtml(catName(s.category))}</span>${statusBadge(s)}${s.price_label?`<span class="badge b-tbc">${escapeHtml(s.price_label)}</span>`:''}
+     <span class="badge ${CATMETA[s.category]?CATMETA[s.category].cls:'b-tbc'}">${escapeHtml(catName(s.category))}</span>${statusBadge(s)}
      <h3>${escapeHtml(s.name)}</h3><p>${escapeHtml(s.desc)}</p><p>📍 ${escapeHtml(distName(s.district))} · ${escapeHtml(s.postcode_orig)}</p>${dist}
      <p style="font-size:12px">${s.phone?('☎ '+escapeHtml(s.phone)):'☎ '+t('待確認','TBC')}</p><p style="font-size:12px;color:var(--muted)">${t('店舖照片待確認','Venue photo to be confirmed')}</p>`;
    d.querySelector('.favbtn').onclick=e=>{e.stopPropagation();toggleFav(s.id)};
@@ -432,7 +428,6 @@ function openSpot(id,flyMap=false){
  $('modal-phone').innerHTML=s.phone?`<a href="${telHref(s.phone)}">${escapeHtml(s.phone)}</a>`:t('待確認 — 請向店方查詢','To be confirmed — contact the venue');
  $('modal-hours').textContent=hoursText(s.hours,s.hours_source,s.hours_retrieval_date,s.hours_source_url)+(s.hours_exception&&s.hours_exception.length?' — '+s.hours_exception[lang==='zh'?0:1]:'');
  $('modal-menu').textContent=s.desc;
- $('modal-price').textContent=s.price_label?t(s.price_label,'Refer to venue (see Chinese label)')+t('（來源見資料來源欄）',' (see Source field)') : t('待確認 — 沒有獨立核實的價格來源','To be confirmed — no independently verified price source');
  $('modal-status').textContent=statusNote(s);
  const webUrl=safeHttpUrl(s.website); const src=webUrl?`<a href="${escapeHtml(webUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('目錄收錄連結（官方身分待確認）','Directory listing link (official identity unconfirmed)'))}</a>`:'';
  const legacy=s.legacy_record?`<br/><b>${escapeHtml(t('舊檔資料（時效待確認）','Older file record (current validity unconfirmed)'))}</b>: ${escapeHtml(s.legacy_record.address||'')} · ${escapeHtml(s.legacy_record.phone||'')}<br/>${escapeHtml(s.legacy_record.hours_text||'')}<br/>${escapeHtml(s.legacy_record.note||'')}${safeHttpUrl(s.legacy_record.source_url)?`<br/><a href="${escapeHtml(safeHttpUrl(s.legacy_record.source_url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('舊檔所載連結（身分待確認）','Link recorded in older file (identity unconfirmed)'))}</a>`:''}`:'';
@@ -452,14 +447,14 @@ function updateFavModalBtn(s){const b=$('btn-fav-modal');b.textContent=isFav(s.i
 function closeModal(){const ov=$('modal-overlay');if(!ov||ov.classList.contains('hidden'))return;ov.classList.add('hidden');document.body.classList.remove('modal-open');const opener=document.querySelector(`.card[data-id="${activeId}"]`);if(opener)opener.focus();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 function clearFilters(){
  $('search-input').value='';$('district-select').value='all';$('category-select').value='all';$('sort-select').value='default';
- $('chk-open-now').checked=false;$('chk-fav').checked=false;$('price-select').value='all';$('status-select').value='all';favOnly=false;userLoc=null;applyLang();renderAll(true);
+ $('chk-open-now').checked=false;$('chk-fav').checked=false;$('status-select').value='all';favOnly=false;userLoc=null;applyLang();renderAll(true);
 }
 function applyLang(){
  const keep={district:$('district-select').value,category:$('category-select').value,sort:$('sort-select').value,status:$('status-select').value};
  document.documentElement.lang=lang==='zh'?'zh-HK':'en';
  $('btn-lang').textContent=lang==='zh'?'EN':'中文';
  $('hero-title').textContent=lang==='zh'?'喺曼城，都食到香港味。':'Hong Kong flavours, right here in Greater Manchester.';
- $('hero-sub').textContent=lang==='zh'?'63 間港人餐廳、茶餐廳、點心、燒味、車仔麵與亞洲美食集中一地。營業時間優先按 Google Maps 摘要顯示（2026-12-31 查閱，60 間有部分或全部常規時段）；營業狀態、價格及座標未獨立核實，出發前請向店方確認。':'A directory of 63 Hong Kong and Asian food listings. Hours follow Google Maps summaries checked on 2026-12-31 (60 venues have some or all regular hours); current status, prices and coordinates are not independently verified — confirm with the venue before visiting.';
+ $('hero-sub').textContent=lang==='zh'?'63 間港人餐廳、茶餐廳、點心、燒味、車仔麵與亞洲美食集中一地。營業時間優先按 Google Maps 摘要顯示（2026-12-31 查閱，60 間有部分或全部常規時段）；營業狀態及座標未獨立核實，出發前請向店方確認。':'A directory of 63 Hong Kong and Asian food listings. Hours follow Google Maps summaries checked on 2026-12-31 (60 venues have some or all regular hours); current status and coordinates are not independently verified — confirm with the venue before visiting.';
  $('hero-random').textContent=lang==='zh'?'🎲 今日食咩？隨機推介':'🎲 Random pick';
  $('btn-theme').textContent=dark?(lang==='zh'?'☀️ 日間':'☀️ Light'):(lang==='zh'?'🌙 夜間':'🌙 Dark');
  $('btn-random').textContent=lang==='zh'?'🎲 今日食咩':'🎲 Random pick';
@@ -472,16 +467,14 @@ function applyLang(){
  $('sort-label').textContent=lang==='zh'?'排序':'Sort';
  $('open-filter-label').textContent=lang==='zh'?'只顯示目前營業中（暫停：需即時核實）':'Open now (disabled: live status unverified)';
  $('fav-filter-label').textContent=lang==='zh'?'只顯示我的收藏':'Show favourites only';
- $('price-filter-label').textContent=lang==='zh'?'價格篩選（暫停：價格待確認）':'Price filter (disabled: prices unconfirmed)';
  $('status-select').parentNode.firstChild.textContent=lang==='zh'?'狀態 ':'Status ';
  $('district-select').innerHTML='<option value="all">'+t('全部地區','All districts')+'</option>'+DISTRICTS.map(d=>`<option value="${d.id}">${lang==='zh'?d.zh:d.en} (${SPOTS.filter(s=>s.district===d.id).length})</option>`).join('');
  $('category-select').innerHTML='<option value="all">'+t('全部分類','All categories')+'</option>'+CATEGORIES.filter(c=>c.id!=='all').map(c=>`<option value="${c.id}">${lang==='zh'?c.zh:c.en} (${SPOTS.filter(s=>s.category===c.id).length})</option>`).join('');
  $('sort-select').innerHTML=`<option value="default">${t('預設（地區＋名稱）','Default (district + name)')}</option><option value="name">${t('名稱 A–Z','Name A–Z')}</option><option value="nearest">${t('距離最近（需定位）','Nearest (location required)')}</option>`;
  $('status-select').innerHTML=`<option value="all">${t('全部狀態','All statuses')}</option><option value="tbc">${t('待確認','To be confirmed')}</option><option value="directory_paused">${t('目錄顯示暫停（待確認）','Directory says paused (unconfirmed)')}</option><option value="directory_closed">${t('目錄顯示結業（待確認）','Directory says closed (unconfirmed)')}</option>`;
  $('district-select').value=keep.district;$('category-select').value=keep.category;$('sort-select').value=keep.sort;$('status-select').value=keep.status;
- $('price-select').innerHTML=`<option value="all">${t('全部（價格待確認）','All (prices unconfirmed)')}</option>`;
- $('filter-lead').textContent=t('輸入名稱、菜式、地址或郵編搜尋。可按地區及類別篩選；營業中篩選暫停使用（Google Maps 常規時段不等同即時營業狀態，節日例外請按「最新資訊」查看）；價格篩選暫停，因價格待確認。','Search by name, cuisine, address or postcode. District and category filters are available; the open-now filter stays disabled (Google Maps regular hours are not live status) and prices are unconfirmed.');
- $('reliability-notice').textContent=t('資料說明：2026-12-31 查閱 Google Maps 摘要及官方來源，60 間有部分或全部常規時段（其中 57 間來自 Google Maps 摘要，3 間來自官方 Instagram／地點資料服務並已標明來源），其餘 3 間待確認；未列出的日期亦待確認。節日及臨時安排可能不同，請按詳情頁「最新資訊」查閱最新資料。營業狀態、價格及座標仍待獨立核實，故即時營業及價格篩選暫停。','Data note: Google Maps summaries and official sources were checked on 2026-12-31; 60 venues have some regular hours recorded (57 from Google Maps summaries, 3 from official Instagram / place-data service with source labelled), three remain unconfirmed. Unlisted days are unconfirmed. Check Latest information for holiday exceptions. Current status, prices and coordinates still require independent verification, so open-now and price filters are disabled.');
+ $('filter-lead').textContent=t('輸入名稱、菜式、地址或郵編搜尋。可按地區及類別篩選；營業中篩選暫停使用（Google Maps 常規時段不等同即時營業狀態，節日例外請按「最新資訊」查看）。','Search by name, cuisine, address or postcode. District and category filters are available; the open-now filter stays disabled (Google Maps regular hours are not live status).');
+ $('reliability-notice').textContent=t('資料說明：2026-12-31 查閱 Google Maps 摘要及官方來源，60 間有部分或全部常規時段（其中 57 間來自 Google Maps 摘要，3 間來自官方 Instagram／地點資料服務並已標明來源），其餘 3 間待確認；未列出的日期亦待確認。節日及臨時安排可能不同，請按詳情頁「最新資訊」查閱最新資料。營業狀態及座標仍待獨立核實，故即時營業篩選暫停。','Data note: Google Maps summaries and official sources were checked on 2026-12-31; 60 venues have some regular hours recorded (57 from Google Maps summaries, 3 from official Instagram / place-data service with source labelled), three remain unconfirmed. Unlisted days are unconfirmed. Check Latest information for holiday exceptions. Current status and coordinates still require independent verification, so the open-now filter is disabled.');
  $('map-disclaimer').textContent=t('地圖使用 Leaflet + OpenStreetMap。標記座標來自地點資料服務檢索，位置未獨立查證；僅供參考。','Leaflet + OpenStreetMap. Marker coordinates are from place-data retrieval and have not been independently verified; reference only.');
  $('image-disclaimer').textContent=t('示意圖片，非實際餐廳照片。','Illustrative images, not actual restaurant photos.');
  $('hero-image-disclaimer').textContent=t('示意圖片，非實際餐廳照片','Illustrative image, not an actual restaurant photo');
@@ -496,8 +489,8 @@ function applyLang(){
  $('btn-copy-addr').textContent=t('複製地址','Copy address');
  $('btn-share').textContent=t('分享餐廳連結','Share listing');
  $('modal-close').setAttribute('aria-label',t('關閉','Close'));
- [['dt-address','地址','Address'],['dt-phone','電話','Phone'],['dt-hours','營業時間','Hours'],['dt-menu','主要菜式','Cuisine'],['dt-price','參考價格','Price'],['dt-status','狀態','Status'],['dt-source','資料來源','Source']].forEach(([id,zh,en])=>$(id).textContent=t(zh,en));
- $('modal-disclaimer').textContent=t('本目錄資料未獨立核實；未列出的營業日期、價格及店舖照片待確認，節日例外請查看 Google Maps 來源，請直接向店方確認。','Directory data is not independently verified; unlisted days, prices and venue photos are unconfirmed. Check the Google Maps source for holiday exceptions and confirm directly with the venue.');
+ [['dt-address','地址','Address'],['dt-phone','電話','Phone'],['dt-hours','營業時間','Hours'],['dt-menu','主要菜式','Cuisine'],['dt-status','狀態','Status'],['dt-source','資料來源','Source']].forEach(([id,zh,en])=>$(id).textContent=t(zh,en));
+ $('modal-disclaimer').textContent=t('本目錄資料未獨立核實；未列出的營業日期及店舖照片待確認，節日例外請查看 Google Maps 來源，請直接向店方確認。','Directory data is not independently verified; unlisted days and venue photos are unconfirmed. Check the Google Maps source for holiday exceptions and confirm directly with the venue.');
  $('empty-state').innerHTML=t('冇符合條件嘅餐廳。<br/>試吓清除篩選，或改用其他關鍵字。','No listings match. Clear filters or try another search term.');
  updateViewButton();
 }
@@ -516,7 +509,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  window.addEventListener('offline',()=>showMapError(true));
  window.addEventListener('online',()=>{tileErrorCount=0;showMapError(false)});
  let searchTimer=null; $('search-input').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>renderAll(false),120)});
- ['district-select','category-select','sort-select','price-select','status-select'].forEach(id=>$(id).addEventListener('change',()=>{if(id==='sort-select'&&$('sort-select').value==='nearest'&&!userLoc)showToast(t('請先按「附近餐廳」並允許定位，才能按距離排序。','Use Nearby and allow location access before sorting by distance.'));renderAll(true)}));
+ ['district-select','category-select','sort-select','status-select'].forEach(id=>$(id).addEventListener('change',()=>{if(id==='sort-select'&&$('sort-select').value==='nearest'&&!userLoc)showToast(t('請先按「附近餐廳」並允許定位，才能按距離排序。','Use Nearby and allow location access before sorting by distance.'));renderAll(true)}));
  $('chk-open-now').addEventListener('change',()=>renderAll(true));
  $('chk-fav').addEventListener('change',()=>renderAll(true));
  $('btn-clear').onclick=clearFilters;
