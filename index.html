@@ -121,6 +121,11 @@ body.modal-open{overflow:hidden}
 .footer a{color:#e8cf9a}
 .notice{background:#fdf6e3;border:1px solid #e8d9ae;color:#5c4a1e;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.65;margin-top:12px}
 .dark .notice{background:#2b2413;color:#f0dfae;border-color:#5c4a1e}
+.saily-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:17px;font-weight:800;letter-spacing:.08em;background:rgba(255,255,255,.65);border:1px dashed #8a6d1f;border-radius:8px;padding:6px 10px;display:inline-block;margin:6px 6px 2px 0;user-select:all}
+.dark .saily-code{background:rgba(0,0,0,.25)}
+.saily-copy{font:inherit;font-weight:700;cursor:pointer;background:var(--forest);color:#fff;border:0;border-radius:999px;padding:7px 14px;margin-top:6px}
+.saily-copy:active{transform:translateY(1px)}
+.saily-copy:focus-visible,.saily-code:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .countline{font-size:13px;color:var(--muted);margin:10px 0 0}
 .result-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .pin{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
@@ -177,6 +182,12 @@ body.modal-open{overflow:hidden}
       <b>Saily eSIM 旅遊上網｜10% OFF：</b>為讀者提供 10% 購買折扣。<br/>
       <a href="https://go.saily.site/aff_c?offer_id=101&amp;aff_id=18718" target="_blank" rel="sponsored noopener noreferrer" style="font-weight:700">查看 Saily eSIM 10% OFF 推廣 ↗</a><br/>
       <span style="font-size:12px">聯盟推廣連結</span>
+    </aside>
+    <aside class="notice" aria-label="Saily eSIM 本站推廣碼">
+      <b>Saily eSIM 本站推廣碼：</b>可獲得800日元等值的折扣。<br/>
+      本站推廣碼：<code class="saily-code" id="saily-code" tabindex="0">DANIEL58258</code>
+      <button class="saily-copy" id="btn-copy-saily-code" type="button">複製推廣碼</button><br/>
+      <span style="font-size:12px">此推廣碼與上方 10% 聯盟連結為兩個獨立優惠；頁面不保證兩者可疊加，結帳時請以 Saily 顯示為準。</span>
     </aside>
     <p class="notice" id="image-disclaimer">示意圖片，非實際餐廳照片。</p>
     <div class="data-strip" aria-label="資料概覽">
@@ -546,7 +557,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
 });
 window.addEventListener('hashchange',()=>{const m=location.hash.match(/#r=(\d+)/);if(!m)return;const s=SPOTS.find(x=>x.id===Number(m[1]));if(s&&(activeId!==s.id||$('modal-overlay').classList.contains('hidden')))openSpot(s.id,true)});
- $('btn-copy-addr').onclick=async()=>{const s=SPOTS.find(x=>x.id===activeId);if(!s)return;const txt=`${s.name}\n${s.address}`;let ok=false;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(txt);ok=true}}catch(e){}if(!ok){try{const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}}showToast(ok?t('已複製地址','Address copied'):t('複製失敗，請手動複製地址','Copy failed — please copy the address manually'))};
+ $('btn-copy-saily-code').onclick=async()=>{const txt='DANIEL58258';let ok=false;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(txt);ok=true}}catch(e){}if(!ok){try{const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,ta.value.length);ok=document.execCommand('copy');ta.remove()}catch(e){}}if(ok){showToast(t('已複製推廣碼 DANIEL58258','Promo code DANIEL58258 copied'));$('btn-copy-saily-code').textContent=t('已複製','Copied');setTimeout(()=>{$('btn-copy-saily-code').textContent=t('複製推廣碼','Copy promo code')},2000)}else{showToast(t('複製失敗，請長按或點選推廣碼手動複製','Copy failed — long-press or tap the code to copy it manually'))}};
+$('btn-copy-addr').onclick=async()=>{const s=SPOTS.find(x=>x.id===activeId);if(!s)return;const txt=`${s.name}\n${s.address}`;let ok=false;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(txt);ok=true}}catch(e){}if(!ok){try{const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){}}showToast(ok?t('已複製地址','Address copied'):t('複製失敗，請手動複製地址','Copy failed — please copy the address manually'))};
  $('btn-share').onclick=async()=>{const s=SPOTS.find(x=>x.id===activeId);if(!s)return;const url=location.href.split('#')[0]+'#r='+s.id;if(location.protocol==='file:'){showToast(t('本機檔案連結不能跨裝置開啟；請分享部署後網址。','Local file links cannot be opened on other devices; share the published URL.'));return}const payload={title:s.name,text:s.name+' — '+s.address,url};if(navigator.share){try{await navigator.share(payload);return}catch(e){if(e&&e.name==='AbortError')return}}let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){try{const ta=document.createElement('textarea');ta.value=url;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e2){}}showToast(ok?t('已複製餐廳連結','Link copied'):t('複製失敗，請直接複製瀏覽器網址列連結','Copy failed — please copy the URL from the address bar'))};
 });
 </script>
