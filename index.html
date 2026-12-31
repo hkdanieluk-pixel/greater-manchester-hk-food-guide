@@ -20,7 +20,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
 <style>
 :root{--forest:#173f35;--forest2:#245b49;--cream:#f7f3ea;--paper:#fffdf8;--gold:#b9975b;--ink:#1c2b26;--muted:#6b7a72;--line:#e6dfd0;--card:#ffffff}
-*{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:150px}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang HK",Inter,Roboto,sans-serif;background:var(--cream);color:var(--ink)}
 .dark{--cream:#0d1512;--paper:#14211c;--card:#182822;--ink:#eef3ee;--muted:#a7b8ae;--line:#2a3d35}
 a{color:var(--forest2)} .dark a{color:#9fd4bd}
@@ -534,7 +534,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  $('btn-clear').onclick=clearFilters;
  $('btn-lang').onclick=()=>{lang=lang==='zh'?'en':'zh';applyLang();renderAll(false);if(!$('modal-overlay').classList.contains('hidden')&&activeId!=null)openSpot(activeId,false)};
  $('btn-theme').onclick=()=>{dark=!dark;document.documentElement.classList.toggle('dark',dark);applyLang()};
- $('btn-view').onclick=()=>{if(window.innerWidth<=900){const showMap=$('map-panel').classList.contains('hidden');$('map-panel').classList.toggle('hidden',!showMap);$('list-panel').classList.toggle('hidden',showMap);updateViewButton();showToast(showMap?t('已切換到地圖','Showing map'):t('已切換到列表','Showing list'));const target=showMap?$('map-panel'):$('list-panel');requestAnimationFrame(()=>{if(showMap&&mapOK&&map){try{map.invalidateSize()}catch(e){}}target.scrollIntoView({behavior:'smooth',block:'start'});if(showMap&&mapOK&&map)setTimeout(()=>{try{map.invalidateSize()}catch(e){}},350)});}else{document.getElementById('explore').scrollIntoView({behavior:'smooth'})}};
+ $('btn-view').onclick=()=>{const mobile=window.innerWidth<=900;let showMap=true;if(mobile){showMap=$('map-panel').classList.contains('hidden');$('map-panel').classList.toggle('hidden',!showMap);$('list-panel').classList.toggle('hidden',showMap);updateViewButton();showToast(showMap?t('已切換到地圖','Showing map'):t('已切換到列表','Showing list'))}const target=showMap?$('map-panel'):$('list-panel');requestAnimationFrame(()=>{if(showMap&&mapOK&&map){try{map.invalidateSize()}catch(e){}}const bar=document.querySelector('.topbar');const offset=(bar?bar.getBoundingClientRect().height:0)+8;const top=window.scrollY+target.getBoundingClientRect().top-offset;window.scrollTo({top:Math.max(0,top),behavior:'smooth'});if(showMap&&mapOK&&map)setTimeout(()=>{try{map.invalidateSize()}catch(e){}},350)});};
  $('btn-fav-filter').onclick=()=>{favOnly=!favOnly;renderAll(true);showToast(favOnly?t('只顯示收藏','Showing favourites only'):t('顯示全部','Showing all'))};
  window.addEventListener('resize',()=>{if(window.innerWidth<=900&&$('map-panel')&&!$('map-panel').classList.contains('hidden')&&!$('list-panel').classList.contains('hidden'))$('map-panel').classList.add('hidden');if(window.innerWidth>900){$('map-panel').classList.remove('hidden');$('list-panel').classList.remove('hidden')}updateViewButton();if(mapOK&&map)setTimeout(()=>map.invalidateSize(),200)});
  $('btn-near').onclick=()=>{
